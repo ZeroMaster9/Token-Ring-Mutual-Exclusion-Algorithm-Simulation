@@ -39,4 +39,4 @@ Checked with the server and one client: a line typed after `yes` arrived at the 
 
 ## License
 
-Unlicense. See `LICENSE`.
+MIT. See `LICENSE`.
