@@ -12,7 +12,7 @@ The report (`Ahmed217380-Assignment1.docx`) and the screenshots in this reposito
 
 ## Requirements
 
-Java 17 and Maven 3.
+JDK 17 and Maven 3.9.
 
 ## Build and run
 
@@ -29,11 +29,9 @@ java -Dfile.encoding=UTF-8 -cp target/classes Client.Client
 
 In the client, answer `yes` to send a line of text to the server, or `no` to pass the token on. After `no` the client waits for the token to come back on UDP port 8002. To try it by hand, send the text `Token` to that port from another program. The generated `TokenRing_Mutual_Exclusion_Algorithm_Simulation` class only prints "Hello World!" and is not the entry point.
 
-## Tested
+Checked with the server and one client: a line typed after `yes` arrived at the server, and after `no` the client received the `Token` and went back to the prompt.
 
-Built with Maven 3.9.6 and Temurin JDK 17: `mvn compile` succeeds. Ran the server and a client on one machine: a line typed after `yes` arrived at the server, and after `no` the client received a `Token` sent to port 8002 and went back to the prompt. This is a single-client run. I did not run a full ring of several clients.
-
-## Fixes in this version
+## What changed
 
 - The client created a new input reader for every question, which lost typed text and sent "null" to the server. It now uses one shared reader.
 - The packet length was counted in characters instead of bytes, so text with non-ASCII characters was cut off. It now uses the byte length and UTF-8.
