@@ -10,13 +10,15 @@ import java.net.*;
  * @author user
  */
 public class Client {
+
+	/** One shared reader for System.in. A new reader per question loses buffered input. */
+	static final BufferedReader INPUT = new BufferedReader(new InputStreamReader(System.in));
     
 static boolean setSendData;
 	static boolean hasToken;
 
 	public static void main(String arg[]) throws Exception {
 		InetAddress inetAddress;
-		BufferedReader bufferedReader;
 		String str = "";
 		TokenClient12 tkcl, tkser;
 
@@ -31,9 +33,12 @@ static boolean setSendData;
 
 			if (tkcl.hasToken == true) {
 
-				System.out.println("Do you want to enter the Data –> YES/NO");
-				bufferedReader = new BufferedReader(new InputStreamReader(System.in));
-				str = bufferedReader.readLine();
+				System.out.println("Do you want to enter the Data? YES/NO");
+				str = INPUT.readLine();
+				if (str == null) {
+					System.out.println("Input closed, stopping.");
+					return;
+				}
 				if (str.equalsIgnoreCase("yes")) {
 					System.out.println("ready to send");
 					tkser.setSendData = true;
@@ -46,7 +51,7 @@ static boolean setSendData;
 					System.out.println("i m leaving else");
 				}
 			} else {
-				System.out.println("ENTERING RECEIVING MODE…");
+				System.out.println("ENTERING RECEIVING MODE...");
 				tkcl.recData();
 			}
 		}
