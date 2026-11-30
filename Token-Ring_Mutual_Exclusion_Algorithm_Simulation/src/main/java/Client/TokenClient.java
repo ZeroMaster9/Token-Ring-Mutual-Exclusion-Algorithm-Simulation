@@ -1,10 +1,9 @@
 package Client;
 
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
 import java.net.InetAddress;
+import java.nio.charset.StandardCharsets;
 
 /**
  * @Ahmed Ramie
@@ -31,7 +30,6 @@ class TokenClient12 {
 	}
 
 	void sendData() throws Exception {
-		BufferedReader bufferedReader;
 		String token = "Token";
 		DatagramSocket datagramSocket;
 		DatagramPacket datagramPacket;
@@ -39,13 +37,14 @@ class TokenClient12 {
 		if (setSendData == true) {
 			System.out.println("sending ");
 			System.out.println("Enter the Data");
-			bufferedReader = new BufferedReader(new InputStreamReader(System.in));
-			token = "Client….. " + bufferedReader.readLine();
+			String line = Client.INPUT.readLine();
+			token = "Client: " + (line == null ? "" : line);
 			System.out.println("now sending");
 
 		}
 		datagramSocket = new DatagramSocket(sendport);
-		datagramPacket = new DatagramPacket(token.getBytes(), token.length(), inetAddress, sendport - 1000);
+		byte[] bytes = token.getBytes(StandardCharsets.UTF_8);
+		datagramPacket = new DatagramPacket(bytes, bytes.length, inetAddress, sendport - 1000);
 		datagramSocket.send(datagramPacket);
 		datagramSocket.close();
 		setSendData = false;
@@ -62,7 +61,7 @@ class TokenClient12 {
 		datagramPacket = new DatagramPacket(buffer, buffer.length);
 		datagramSocket.receive(datagramPacket);
 		datagramSocket.close();
-		message = new String(datagramPacket.getData(), 0, datagramPacket.getLength());
+		message = new String(datagramPacket.getData(), 0, datagramPacket.getLength(), StandardCharsets.UTF_8);
 		System.out.println("The data is " + message);
 
 		if (message.equals("Token")) {

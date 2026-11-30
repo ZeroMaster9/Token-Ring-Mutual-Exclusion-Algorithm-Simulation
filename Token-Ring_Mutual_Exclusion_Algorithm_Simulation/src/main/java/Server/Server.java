@@ -28,7 +28,7 @@ class Server {
 		datagramSocket.receive(datagramPacket);
 		datagramSocket.close();
 
-		message = new String(datagramPacket.getData(), 0, datagramPacket.getLength());
+		message = new String(datagramPacket.getData(), 0, datagramPacket.getLength(), java.nio.charset.StandardCharsets.UTF_8);
 		System.out.println("The message is " + message);
 	}
 }
