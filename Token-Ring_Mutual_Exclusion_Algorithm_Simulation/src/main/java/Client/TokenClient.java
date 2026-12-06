@@ -6,7 +6,7 @@ import java.net.InetAddress;
 import java.nio.charset.StandardCharsets;
 
 /**
- * @Ahmed Ramie
+ * 
  *
  */
 class TokenClient12 {

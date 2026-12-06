@@ -1,7 +1,7 @@
 package Server;
 
 /**
- * @author Ahmed Ramie
+ * 
  *
  */
 public class TokenServer {
