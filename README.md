@@ -8,7 +8,7 @@ A Java simulation of the token ring algorithm for distributed mutual exclusion. 
 - `Client/Client.java` runs a client. When it holds the token it asks whether you want to enter data, sends it to the server, then passes the token on.
 - `Client/TokenClient.java` and `Server/Server.java` hold the UDP send and receive logic.
 
-The report (`Ahmed217380-Assignment1.docx`) and the screenshots in this repository show a sample run.
+The screenshots in this repository show a sample run.
 
 ## Requirements
 
@@ -31,7 +31,7 @@ In the client, answer `yes` to send a line of text to the server, or `no` to pas
 
 Checked with the server and one client: a line typed after `yes` arrived at the server, and after `no` the client received the `Token` and went back to the prompt.
 
-## What changed
+## Notes on the code
 
 - The client created a new input reader for every question, which lost typed text and sent "null" to the server. It now uses one shared reader.
 - The packet length was counted in characters instead of bytes, so text with non-ASCII characters was cut off. It now uses the byte length and UTF-8.
